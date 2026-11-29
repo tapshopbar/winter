@@ -104,6 +104,7 @@ footer b{color:#fff}
 .menu .small{display:flex;flex-wrap:wrap;gap:12px 22px;font-weight:800;font-size:17px}
 .menu .small a{text-decoration:none}
 body.lock{overflow:hidden}
+.hdr .logo,.menu .logo{display:flex;align-items:center;cursor:pointer}
 </style></head>
 
 <body>
@@ -123,7 +124,7 @@ body.lock{overflow:hidden}
   <div class="shade"></div>
   <div class="snow" id="snow"></div>
   <header class="hdr">
-  <img src="assets/tsb_wordmark_h.png" alt="TAP SHOP BAR">
+  <a class="logo" href="#" data-home aria-label="TAP SHOP BAR 홈"><img src="assets/tsb_wordmark_h.png" alt="TAP SHOP BAR"></a>
   <div class="hdr-r"><a href="#rooms">룸 예약</a><a href="#way">오시는 길</a><span class="lang"><a href="https://tsb.wine/" hreflang="ko" aria-current="true">KO</a><i aria-hidden="true">|</i><a href="https://tsb.wine/en" hreflang="en" style="opacity:.5">EN</a></span><a class="app" href="https://tsb.wine/#app" aria-label="앱 다운로드">앱</a><button class="burger" type="button" data-open-menu aria-label="메뉴 열기"></button></div>
 </header>
   <div class="cap">
@@ -216,7 +217,7 @@ document.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>setPhase(b.datas
 setPhase(1);
 </script>
 <nav class="menu" id="menu" aria-hidden="true">
-  <div class="mh"><img src="assets/tsb_wordmark_h.png" alt="TAP SHOP BAR"><button class="x" type="button" data-close aria-label="메뉴 닫기"><i></i><i></i></button></div>
+  <div class="mh"><a class="logo" href="#" data-home data-close aria-label="TAP SHOP BAR 홈"><img src="assets/tsb_wordmark_h.png" alt="TAP SHOP BAR"></a><button class="x" type="button" data-close aria-label="메뉴 닫기"><i></i><i></i></button></div>
   <div class="big">
     <a href="#rooms" data-close>룸 예약</a>
     <a href="#way" data-close>오시는 길</a>
@@ -239,6 +240,7 @@ function op(){m.classList.add('open');m.setAttribute('aria-hidden','false');docu
 function cl(){m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.classList.remove('lock')}
 document.querySelectorAll('[data-open-menu]').forEach(function(b){b.addEventListener('click',op)});
 m.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',cl)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()});})();
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
+document.querySelectorAll('[data-home]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();cl();history.replaceState(null,'',location.pathname+location.search);window.scrollTo({top:0,behavior:'smooth'})})});})();
 </script>
 </body></html>
