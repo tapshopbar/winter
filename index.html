@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAP SHOP BAR | Winter in Wine (12월 홈 시안 v2 · 11.29 수정)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{--wine:#4A0B18;--wine2:#6E1426;--pine:#0F2A20;--pine2:#173A2C;--navy:#141B33;--gold:#FFC100;--yellow:#FFC100;--cream:#FFFDFC;--ink:#0E0E0E;--grey:#F1F1EF;--blue:#156DFF;--pad:32px}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+/* sample control bar */
+.ctl{position:relative;z-index:50;background:#111;color:#fff;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 14px}
+.ctl b{color:var(--yellow);font-weight:700}.ctl .grp{display:flex;gap:4px;align-items:center}
+.ctl button{font:inherit;font-size:12px;border:1px solid #555;background:#222;color:#ddd;border-radius:999px;padding:4px 10px;cursor:pointer}
+.ctl button.on{background:#fff;color:#111;border-color:#fff}
+/* header */
+.hdr{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);color:#fff}
+.hero .hdr img{position:static;width:auto;height:24px;object-fit:contain;filter:brightness(0) invert(1)}
+.hdr-r{display:flex;gap:22px;align-items:center;font-size:13px;font-weight:700}
+.hdr-r .lang i{opacity:.4;margin:0 6px;font-style:normal}
+.burger{width:38px;height:12px;border-top:2px solid #fff;border-bottom:2px solid #fff}
+/* hero */
+.hero{position:relative;height:92vh;min-height:560px;overflow:hidden;color:#fff;background:var(--pine)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 55%),linear-gradient(0deg,rgba(0,0,0,.35),rgba(0,0,0,0) 40%)}
+.hero .cap{position:absolute;left:var(--pad);bottom:56px;max-width:560px}
+.tag{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;margin-bottom:14px}
+.tag i{font-style:normal;background:var(--yellow);color:var(--ink);font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}
+.hero h1{font-size:clamp(44px,7vw,96px);line-height:.95;letter-spacing:-.035em;margin:0 0 18px;font-weight:800}
+.hero p{font-size:18px;line-height:1.55;margin:0 0 22px;opacity:.95}
+.u{font-weight:700;font-size:17px;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:3px;margin-right:22px}
+.count{display:inline-flex;gap:10px;margin-top:6px}
+.count div{background:rgba(255,255,255,.12);backdrop-filter:blur(6px);border-radius:10px;padding:8px 12px;text-align:center;min-width:64px}
+.count b{display:block;font-size:24px}.count span{font-size:11px;opacity:.8}
+/* blocks */
+section{position:relative}
+.wrap{padding:72px var(--pad)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h2{font-size:clamp(30px,4vw,52px);letter-spacing:-.03em;line-height:1.05;margin:10px 0 14px}
+.sub{font-size:17px;line-height:1.6;color:#555;max-width:640px}
+.dark{background:var(--pine);color:#fff}.dark .sub{color:#cfd8d2}
+.winebg{background:linear-gradient(160deg,var(--wine2),var(--wine) 50%,#3A0812);color:#fff}.winebg .sub{color:#efd6da}
+.navybg{background:var(--navy);color:#fff}.navybg .sub{color:#c7cbe0}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:620px}
+.split .art{position:relative;overflow:hidden}.split .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .body{padding:72px var(--pad);display:flex;flex-direction:column;justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{border:1px solid currentColor;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;opacity:.9}
+.btn{display:inline-block;background:var(--cream);color:var(--ink);font-weight:800;text-decoration:none;padding:14px 22px;border-radius:999px;font-size:15px;margin-right:10px}
+.btn.y{background:var(--yellow)}
+/* rooms */
+.rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.room{background:#fff;border-radius:16px;overflow:hidden;color:var(--ink)}
+.room .ph{aspect-ratio:4/3;background:#ddd center/cover}
+.room .t{padding:14px}.room .t b{display:block;font-size:16px}.room .t span{font-size:13px;color:#666}
+.room .st{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--grey)}
+.room .st.hot{background:var(--wine);color:#fff}
+/* menu rail */
+.rail{display:flex;gap:16px;overflow-x:auto;padding-bottom:6px;margin-top:24px;scrollbar-width:none}
+.card{flex:0 0 280px}.card .ph{aspect-ratio:4/5;border-radius:16px;background:#ccc center/cover;position:relative}
+.card .ph em{position:absolute;left:12px;top:12px;font-style:normal;font-size:11px;font-weight:800;background:var(--yellow);padding:3px 9px;border-radius:999px}
+.card .lb{font-weight:700;margin-top:10px}.card .lb span{display:block;font-weight:400;font-size:13px;color:#777;margin-top:2px}
+/* bottom teaser */
+.teaser{text-align:center;padding:110px var(--pad)}
+.teaser h2{font-size:clamp(40px,7vw,90px)}
+footer{background:var(--navy);color:#c7cbe0;font-size:12px;padding:40px var(--pad);line-height:1.8}
+footer b{color:#fff}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh)}}
+.phase-note{background:#fff6df;border:1px solid #ecd28f;color:#5a3d00;font-size:13px;padding:10px 14px;border-radius:10px;margin:0 var(--pad) 0;display:none}
+.hide{display:none!important}
+@media(max-width:860px){.split{grid-template-columns:1fr}.split .art{min-height:360px}.rooms{grid-template-columns:1fr 1fr}.ways{grid-template-columns:1fr 1fr}.hdr-r .lang{display:none}}
+/* v2: room links, soon tile, way */
+.room .ph.soon{display:flex;align-items:center;justify-content:center;background:var(--pine);color:#fff;font-weight:800;font-size:15px;letter-spacing:.02em}
+.room .lk{display:flex;gap:14px;margin-top:12px;font-size:13px;font-weight:700}
+.room .lk a{text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+.room .lk .off{color:#999}
+.ways{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.way{border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px}
+.way b{font-size:17px}.way span{font-size:13px;color:#cfd8d2;line-height:1.5}
+.way a{margin-top:auto;padding-top:10px;font-size:14px;font-weight:700;text-decoration:none}
+.way a u{text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+.way em{font-style:normal;align-self:flex-start;font-size:11px;font-weight:800;background:var(--yellow);color:var(--ink);padding:3px 9px;border-radius:999px}
+.hdr-r a{text-decoration:none}
+.hero p,.sub,h2,.way span,.room .t{word-break:keep-all}
+.way,.room{min-width:0}.room .lk{flex-wrap:wrap;gap:8px 14px}.room .lk a,.room .lk span{white-space:nowrap}
+@media(max-width:860px){.hdr-r a{display:none}.ways{grid-template-columns:1fr 1fr}.ctl{font-size:12px}}
+.ctl .grp{flex-wrap:wrap}
+@media(max-width:860px){.hero .shade{background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.25) 45%,rgba(0,0,0,0) 70%)}.hero h1{font-size:clamp(40px,12vw,64px)}}
+@media(max-width:480px){.wrap{padding:56px 20px}.hero .cap{left:20px;right:20px}.hdr{padding:18px 20px}.teaser{padding:80px 20px}footer{padding:32px 20px}}
+</style></head>
+
+<body>
+
+<div class="ctl">
+  <span><b>SAMPLE v2</b> 탭샵바 12월 홈 시안 (11.29 수정 · 히어로 A · 탭 캘린더·홀리데이 컵·예약금 제외)</span>
+  <span class="grp">기간 보기:
+    <button data-ph="1" class="on">① 11.29~12.7 공개</button>
+    <button data-ph="2">② 12.8~12.21 연말 모임</button>
+    <button data-ph="3">③ 12.22~12.25 크리스마스</button>
+    <button data-ph="4">④ 12.26~12.31 올해 마지막 잔</button>
+  </span>
+</div>
+
+<section class="hero" id="hero">
+  <img id="heroA" src="assets/xmas_hero.jpg" alt="와인 잔을 들고 웃는 모델" style="object-position:70% 40%">
+  <div class="shade"></div>
+  <div class="snow" id="snow"></div>
+  <header class="hdr">
+  <img src="assets/tsb_wordmark_h.png" alt="TAP SHOP BAR">
+  <div class="hdr-r"><a href="#rooms">룸 예약</a><a href="#way">오시는 길</a><span class="lang">KO<i>|</i><span style="opacity:.5">EN</span></span><span>앱</span><span class="burger"></span></div>
+</header>
+  <div class="cap">
+    <div class="tag"><i id="tagI">NEW</i><span id="tagT"></span></div>
+    <h1 id="h1">Winter in Wine</h1>
+    <p id="hp"></p>
+    <a class="u" href="#rooms" id="cta1">룸 예약하기</a><a class="u" href="#way" id="cta2">오시는 길</a>
+    <div class="count" id="count"></div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="winebg" id="rooms"><div class="wrap">
+  <div class="eyebrow" style="color:#f3c7cf">rooms · year-end</div>
+  <h2 id="roomH">12월 연말 회식과 모임은<br>탭샵바에서.</h2>
+  <p class="sub" id="roomP">6~8인 룸과 프라이빗 홀. 탭 와인을 각자 골라 마시니 메뉴 고민이 없고, 와인을 모르는 동료도 편합니다.</p>
+  <div class="rooms">
+    <div class="room"><div class="ph" style="background-image:url(assets/loc_cheonggye.jpg)"></div><div class="t"><b>청계 · 삼일빌딩</b><span>B홀 테이블 · 6~8인</span><br><span class="st hot" data-st></span><div class="lk"><a target="_blank" rel="noopener" href="https://m.booking.naver.com/booking/6/bizes/1180715/items/6096170">예약하기</a><a href="https://tsb.wine/way/cheonggye">오시는 길</a></div></div></div>
+    <div class="room"><div class="ph soon">12.10 오픈 예정</div><div class="t"><b>서여의도 · 파라곤 디아케이드 NEW</b><span>룸 3개 · 12월 10일 오픈 예정</span><br><span class="st hot" data-st></span><div class="lk"><span class="off">예약 오픈 예정</span><a href="https://tsb.wine/way/seoyeouido">오시는 길</a></div></div></div>
+    <div class="room"><div class="ph" style="background-image:url(assets/loc_dongdaemun.jpg)"></div><div class="t"><b>동대문 · 두타</b><span>프라이빗 룸 · 6~8인</span><br><span class="st" data-st></span><div class="lk"><a target="_blank" rel="noopener" href="https://m.booking.naver.com/booking/6/bizes/1125285/items/6052917">예약하기</a><a href="https://tsb.wine/way/dongdaemun">오시는 길</a></div></div></div>
+    <div class="room"><div class="ph" style="background-image:url(assets/loc_magok.jpg)"></div><div class="t"><b>마곡</b><span>룸 · 최대 8인</span><br><span class="st" data-st></span><div class="lk"><a target="_blank" rel="noopener" href="https://m.booking.naver.com/booking/6/bizes/1713764/items/7996202">예약하기</a><a href="https://tsb.wine/way/magok">오시는 길</a></div></div></div>
+  </div>
+  <p class="sub" style="font-size:12px;opacity:.7;margin-top:14px">* 예약 상태 표시는 샘플입니다. 9인 이상·단체는 매장 문의 또는 대관 문의를 이용해 주세요.</p>
+  <div style="margin-top:22px"><a class="btn" href="https://tsb.wine/reservation/">룸 예약하기</a><a class="btn y" href="https://tsb.wine/party/">단체 · 대관 문의</a></div>
+</div></section>
+
+<!-- WAY -->
+<section class="dark" id="way"><div class="wrap">
+  <div class="eyebrow">find us</div>
+  <h2>오시는 길</h2>
+  <p class="sub">지하철 출구에서 매장 문 앞까지, 지점별로 사진과 영상으로 안내해요.</p>
+  <div class="ways">
+    <div class="way"><b>청계 · 삼일빌딩</b><span>청계천 옆, 퇴근길 한 잔<br>0507-1331-4095</span><a href="https://tsb.wine/way/cheonggye"><u>오시는 길</u> →</a></div>
+    <div class="way"><b>동대문 · 두타</b><span>두타몰, 쇼핑 끝에 한 잔<br>0507-1385-7973</span><a href="https://tsb.wine/way/dongdaemun"><u>오시는 길</u> →</a></div>
+    <div class="way"><b>마곡</b><span>VL르웨스트 · 룸 예약 가능 (최대 8인)<br>0507-1425-8809</span><a href="https://tsb.wine/way/magok"><u>오시는 길</u> →</a></div>
+    <div class="way"><em>12.10 오픈 예정</em><b>서여의도 · 파라곤 디아케이드</b><span>지하 2층 · 룸 3개</span><a href="https://tsb.wine/way/seoyeouido"><u>오시는 길</u> →</a></div>
+  </div>
+  <div style="margin-top:26px"><a class="btn" href="https://tsb.wine/way/">전체 지점 보기</a></div>
+</div></section>
+
+<!-- MENU -->
+<section><div class="wrap">
+  <div class="eyebrow" style="color:var(--wine)">winter menu</div>
+  <h2>겨울 플레이트.</h2>
+  <div class="rail">
+    <div class="card"><div class="ph" style="background-image:url(assets/menu_steak.jpg)"></div><div class="lb">프라임 채끝 스테이크<span>룸 모임 인기 1위</span></div></div>
+    <div class="card"><div class="ph" style="background-image:url(assets/menu_pasta_anchovy.jpg)"></div><div class="lb">엔쵸비 쉬림프 파스타</div></div>
+    <div class="card"><div class="ph" style="background-image:url(assets/menu_oyster.jpg)"></div><div class="lb">삼배체 생굴</div></div>
+    <div class="card"><div class="ph" style="background-image:url(assets/menu_burrata.jpg)"></div><div class="lb">하몽 부라타</div></div>
+    <div class="card"><div class="ph" style="background-image:url(assets/americano.jpg)"></div><div class="lb">아메리카노<span>VIP는 매일 한 잔</span></div></div>
+  </div>
+</div></section>
+
+<!-- TEASER / LAST GLASS -->
+<section class="teaser dark" id="teaser">
+  <div class="eyebrow" id="tzE">gift</div>
+  <h2 id="tzH">선물은, 한 병.</h2>
+  <p class="sub" style="margin:0 auto" id="tzP"></p>
+</section>
+
+<footer>
+  <b>(주) 탭샵바</b> · 대표이사: 나기정 · 사업자등록번호: 235-87-02963 · 통신판매업 신고번호: 2026-서울마포-2695<br>
+  주소: 서울특별시 마포구 양화로 73-1 이스턴빌딩 4층 · 호스팅: Amazon Web Services (서울 리전) · 고객센터: info@tsb.wine (10:00~18:00) · ©TAP SHOP BAR 2026 · 음주는 만 19세 이상.<br>
+  <span style="opacity:.7">경고: 지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 임신 중 음주는 기형아 출생 위험을 높입니다. 음주운전은 자신과 다른 사람의 생명을 위태롭게 할 수 있습니다.</span>
+</footer>
+
+<script>
+const P={
+ 1:{tagI:'NEW',tagT:'연말 룸 예약 오픈 · 서여의도 12.10 오픈 예정',h1:'Winter in Wine',hp:'가을의 와인빛이 겨울로 깊어졌어요. 올겨울 연말 모임과 퇴근길 한 잔, 탭샵바에서 따뜻하게.',c1:['룸 예약하기','#rooms'],c2:['오시는 길','#way'],count:'',st:['12월 평일 마감 임박','12.10 오픈 예정','예약 가능','예약 가능'],tz:['gift','선물은, 한 병.','매장에서 산 보틀은 콜키지 없이 그 자리에서.'],snow:20},
+ 2:{tagI:'ROOMS',tagT:'연말 회식 · 모임 룸 예약 진행 중',h1:'Year-end,<br>by the room.',hp:'12월 연말 회식과 모임은 탭샵바에서. 룸마다 각자 고르는 탭 와인, 메뉴 고민 없이 편하게.',c1:['룸 예약하기','#rooms'],c2:['오시는 길','#way'],count:'',st:['평일 2팀 남음','12.10 오픈','예약 가능','토요일 마감'],tz:['gift','선물은, 한 병.','매장에서 산 보틀은 콜키지 없이 그 자리에서.'],snow:30},
+ 3:{tagI:'12.24',tagT:'크리스마스 이브 · 당일 워크인 좌석 운영',h1:'Merry<br>little glass.',hp:'오늘 밤은 한 잔이면 충분해요. 이브와 크리스마스, 탭샵바에서 따뜻하게.',c1:['워크인 안내','#teaser'],c2:['오시는 길','#way'],count:'',st:['이브 마감','이브 마감','25일 2팀 남음','이브 마감'],tz:['merry christmas','Merry Christmas, Seoul.','이브와 크리스마스 당일은 룸 예약이 마감되었어요. 홀 좌석은 워크인으로 운영합니다.'],snow:60},
+ 4:{tagI:'2027',tagT:'2027 테마 공개 · by the glass',h1:'Last glass<br>of 2026.',hp:'올해 마지막 한 잔을 같이 해요. 그리고 2027년, 탭샵바는 한 잔의 일상을 더 가까이 가져옵니다. by the glass.',c1:['신년 모임 룸 예약','#rooms'],c2:['오시는 길','#way'],count:'2027.1.1 by the glass 공개까지',st:['신년회 예약 가능','신년회 예약 가능','예약 가능','예약 가능'],tz:['see you in 2027','good evenings,<br>by the glass.','2027년 1월 1일, 탭샵바의 새로운 한 해가 시작됩니다.'],snow:15}
+};
+const targets={4:'2027-01-01T00:00:00+09:00'};
+const starts={4:'2026-12-26T12:00:00+09:00'};
+let cur=1;
+function snow(n){const s=document.getElementById('snow');s.innerHTML='';for(let i=0;i<n;i++){const f=document.createElement('i');const z=2+Math.random()*5;f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*10}s;opacity:${.3+Math.random()*.6}`;s.appendChild(f);}}
+function countdown(){const el=document.getElementById('count');const t=targets[cur];if(!t){el.innerHTML='';return}
+ // sample: count from the phase start date, not real now
+ let ms=new Date(t)-new Date(starts[cur]);const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+ el.innerHTML=`<div><b>${d}</b><span>일</span></div><div><b>${h}</b><span>시간</span></div><div><b>${m}</b><span>분</span></div><div style="text-align:left;min-width:auto;font-size:12px;display:flex;align-items:center">${P[cur].count}</div>`;}
+function setPhase(n){cur=+n;const p=P[n];
+ tagI.textContent=p.tagI;tagT.textContent=p.tagT;h1.innerHTML=p.h1;hp.textContent=p.hp;
+ cta1.textContent=p.c1[0];cta1.setAttribute('href',p.c1[1]);cta2.textContent=p.c2[0];cta2.setAttribute('href',p.c2[1]);
+ document.querySelectorAll('[data-st]').forEach((e,i)=>{e.textContent=p.st[i];e.classList.toggle('hot',/마감|남음|오픈/.test(p.st[i]))});
+ tzE.textContent=p.tz[0];tzH.innerHTML=p.tz[1];tzP.textContent=p.tz[2];
+ snow(p.snow);countdown();
+ document.querySelectorAll('[data-ph]').forEach(b=>b.classList.toggle('on',b.dataset.ph==n));}
+document.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>setPhase(b.dataset.ph));
+setPhase(1);
+</script>
+</body></html>
